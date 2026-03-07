@@ -1,14 +1,53 @@
 package com.addressbookapp.addressbookapp;
 
+import java.util.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import com.addressbookapp.addressbookapp.model.Contact;
+import com.addressbookapp.addressbookapp.service.AddressBook;
 
 @SpringBootApplication
 public class AddressbookappApplication {
 
 	public static void main(String[] args) {
-		System.out.println("Welcome to address book application");
+		
 		SpringApplication.run(AddressbookappApplication.class, args);
+		
+		Scanner scanner = new Scanner(System.in);
+
+		System.out.println("Welcome to Address Book Program");
+
+		System.out.print("Enter First Name: ");
+		String firstName = scanner.nextLine();
+
+		System.out.print("Enter Last Name: ");
+		String lastName = scanner.nextLine();
+
+		System.out.print("Enter Address: ");
+		String address = scanner.nextLine();
+
+		System.out.print("Enter City: ");
+		String city = scanner.nextLine();
+
+		System.out.print("Enter State: ");
+		String state = scanner.nextLine();
+
+		System.out.print("Enter Zip: ");
+		String zip = scanner.nextLine();
+
+		System.out.print("Enter Phone Number: ");
+		String phone = scanner.nextLine();
+
+		System.out.print("Enter Email: ");
+		String email = scanner.nextLine();
+
+		// UC:2
+		Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
+
+		AddressBook addressBook = new AddressBook();
+
+		addressBook.addContact(contact);
 	}
 
 }
