@@ -67,6 +67,15 @@ public class AddressbookappApplication {
 		addressBook.displayContacts();
 		
 		
+		// UC4
+		System.out.println("\nEnter the first name of contact to delete:");
+		String deleteName = scanner.nextLine();
+
+		addressBook.deleteContact(deleteName);
+
+		System.out.println("\nContacts after deletion:");
+		addressBook.displayContacts();
+		
 	}
 
 }

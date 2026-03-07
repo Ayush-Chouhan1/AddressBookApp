@@ -37,5 +37,16 @@ public class AddressBook {
 		        System.out.println(c);
 		    }
 		}
+		
+		public void deleteContact(String name) {
+
+		    boolean removed = contactList.removeIf(c -> c.getFirstName().equals(name));
+
+		    if (removed) {
+		        System.out.println("Contact deleted successfully");
+		    } else {
+		        System.out.println("Contact not found");
+		    }
+		}
 
 }
