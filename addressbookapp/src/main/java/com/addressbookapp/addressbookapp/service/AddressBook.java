@@ -1,13 +1,41 @@
 package com.addressbookapp.addressbookapp.service;
 
 import com.addressbookapp.addressbookapp.model.Contact;
+import java.util.*;
 
 public class AddressBook {
 
-    public void addContact(Contact contact) {
+	// List to store contacts
+		ArrayList<Contact> contactList = new ArrayList<>();
 
-        System.out.println("Contact Added Successfully");
-        System.out.println(contact);
+		// Method to add contact
+		public void addContact(Contact contact) {
+			contactList.add(contact);
+			System.out.println("Contact Added Successfully");
+		}
+		
+		public void editContact(String name, String newCity, String newPhone) {
 
-    }
+		    for (Contact c : contactList) {
+
+		        if (c.getFirstName().equals(name)) {
+
+		            c.setCity(newCity);
+		            c.setPhoneNumber(newPhone);
+
+		            System.out.println("Contact updated successfully");
+		            return;
+		        }
+		    }
+
+		    System.out.println("Contact not found");
+		}
+
+		public void displayContacts() {
+
+		    for (Contact c : contactList) {
+		        System.out.println(c);
+		    }
+		}
+
 }

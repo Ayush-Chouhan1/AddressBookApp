@@ -50,6 +50,23 @@ public class AddressbookappApplication {
 		addressBook.addContact(contact);
 		
 		
+		
+		//UC3
+		System.out.println("\nEnter the first name of contact to edit:");
+		String name = scanner.nextLine();
+
+		System.out.println("Enter new city:");
+		String newCity = scanner.nextLine();
+
+		System.out.println("Enter new phone number:");
+		String newPhone = scanner.nextLine();
+
+		addressBook.editContact(name, newCity, newPhone);
+
+		System.out.println("\nUpdated Contacts:");
+		addressBook.displayContacts();
+		
+		
 	}
 
 }

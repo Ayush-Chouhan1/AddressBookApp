@@ -40,4 +40,16 @@ public class Contact {
     public String toString() {
     	return firstName + " " + lastName + " " + address + " " + city + " " + state;
     }
+    
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
 }
