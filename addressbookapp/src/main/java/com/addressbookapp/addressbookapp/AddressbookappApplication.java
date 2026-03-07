@@ -48,6 +48,8 @@ public class AddressbookappApplication {
 		AddressBook addressBook = new AddressBook();
 
 		addressBook.addContact(contact);
+		
+		
 	}
 
 }
