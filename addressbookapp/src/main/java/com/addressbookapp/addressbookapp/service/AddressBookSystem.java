@@ -3,6 +3,8 @@ package com.addressbookapp.addressbookapp.service;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Collectors;
+
 
 import com.addressbookapp.addressbookapp.model.Contact;
 
@@ -71,5 +73,28 @@ public class AddressBookSystem {
             contacts.forEach(System.out::println);
 
         });
+    }
+    
+    // Count contact by city 
+    public void countContactsByCity() {
+
+        Map<String, Long> cityCount =
+                addressBooks.values().stream()
+                .flatMap(book -> book.getContacts().stream())
+                .collect(Collectors.groupingBy(Contact::getCity, Collectors.counting()));
+
+        cityCount.forEach((city, count) ->
+                System.out.println(city + " -> " + count + " contacts"));
+    }
+    
+    public void countContactsByState() {
+
+        Map<String, Long> stateCount =
+                addressBooks.values().stream()
+                .flatMap(book -> book.getContacts().stream())
+                .collect(Collectors.groupingBy(Contact::getState, Collectors.counting()));
+
+        stateCount.forEach((state, count) ->
+                System.out.println(state + " -> " + count + " contacts"));
     }
 }

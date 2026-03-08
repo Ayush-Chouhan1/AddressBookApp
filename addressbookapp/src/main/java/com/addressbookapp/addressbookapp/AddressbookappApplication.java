@@ -33,6 +33,8 @@ public class AddressbookappApplication {
 		    System.out.println("6. Search by City or State");
 		    System.out.println("7. View Persons by City");
 		    System.out.println("8. View Persons by State");
+		    System.out.println("9. Count Contacts by City");
+		    System.out.println("10. Count Contacts by State");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -117,6 +119,16 @@ public class AddressbookappApplication {
 		        case 8:
 
 		            system.viewPersonsByState();
+		            break;
+		            
+		        case 9:
+
+		            system.countContactsByCity();
+		            break;
+
+		        case 10:
+
+		            system.countContactsByState();
 		            break;
 
 		        default:
