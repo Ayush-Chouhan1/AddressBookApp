@@ -9,6 +9,7 @@ import com.addressbookapp.addressbookapp.model.Contact;
 import com.addressbookapp.addressbookapp.service.AddressBook;
 import com.addressbookapp.addressbookapp.service.AddressBookSystem;
 import com.addressbookapp.addressbookapp.io.AddressBookCSVIO;
+import com.addressbookapp.addressbookapp.io.AddressBookJSONIO;
 
 @SpringBootApplication
 public class AddressbookappApplication {
@@ -25,6 +26,7 @@ public class AddressbookappApplication {
 		AddressBook addressBook = system.getAddressBook("default");
 		AddressBookFileIO fileIO = new AddressBookFileIO();
 		AddressBookCSVIO csvIO = new AddressBookCSVIO();
+		AddressBookJSONIO jsonIO = new AddressBookJSONIO();
 
 		while (true) {
 
@@ -45,6 +47,7 @@ public class AddressbookappApplication {
 		    System.out.println("14. Sort Contacts by Zip");
 		    System.out.println("15. Save Contacts to File");
 		    System.out.println("16. Save Contacts to CSV");
+		    System.out.println("17. Save Contacts to JSON");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -165,6 +168,10 @@ public class AddressbookappApplication {
 		        case 16:
 
 		            csvIO.writeContactsToCSV(addressBook.getContacts());
+		            break;
+		        case 17:
+
+		            jsonIO.writeContactsToJSON(addressBook.getContacts());
 		            break;
 
 		        default:
