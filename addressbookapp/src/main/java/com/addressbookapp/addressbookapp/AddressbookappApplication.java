@@ -3,6 +3,7 @@ package com.addressbookapp.addressbookapp;
 import java.util.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import com.addressbookapp.addressbookapp.io.AddressBookFileIO;
 
 import com.addressbookapp.addressbookapp.model.Contact;
 import com.addressbookapp.addressbookapp.service.AddressBook;
@@ -21,6 +22,7 @@ public class AddressbookappApplication {
 		system.createAddressBook("default");
 
 		AddressBook addressBook = system.getAddressBook("default");
+		AddressBookFileIO fileIO = new AddressBookFileIO();
 
 		while (true) {
 
@@ -39,6 +41,7 @@ public class AddressbookappApplication {
 		    System.out.println("12. Sort Contacts by City");
 		    System.out.println("13. Sort Contacts by State");
 		    System.out.println("14. Sort Contacts by Zip");
+		    System.out.println("15. Save Contacts to File");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -151,6 +154,10 @@ public class AddressbookappApplication {
 		        case 14:
 
 		            addressBook.sortContactsByZip();
+		            break;
+		        case 15:
+
+		            fileIO.writeContactsToFile(addressBook.getContacts());
 		            break;
 
 		        default:
