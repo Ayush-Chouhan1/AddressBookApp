@@ -198,4 +198,21 @@ public class AddressBookDBService {
             System.out.println("Database error: " + e.getMessage());
         }
     }
+    
+    
+    // Multiple contact add 
+    public void addMultipleContacts(List<Contact> contacts) {
+
+        contacts.forEach(contact -> {
+
+            Thread thread = new Thread(() -> {
+
+                addContact(contact);
+
+            });
+
+            thread.start();
+
+        });
+    }
 }

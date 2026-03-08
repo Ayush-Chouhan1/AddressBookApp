@@ -56,6 +56,7 @@ public class AddressbookappApplication {
 		    System.out.println("21. Count Contacts by City (DB)");
 		    System.out.println("22. Count Contacts by State (DB)");
 		    System.out.println("23. Add Contact to Database");
+		    System.out.println("24. Add Multiple Contacts to Database (Multithreading)");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -260,6 +261,52 @@ public class AddressbookappApplication {
 		            );
 
 		            dbService.addContact(newContact);
+
+		            break;
+		            
+		        case 24:
+
+		            List<Contact> newContacts = new ArrayList<>();
+
+		            System.out.print("How many contacts do you want to add? ");
+		            int count = Integer.parseInt(scanner.nextLine());
+
+		            for (int i = 0; i < count; i++) {
+
+		                System.out.println("\nEnter details for Contact " + (i + 1));
+
+		                System.out.print("First Name: ");
+		                String first = scanner.nextLine();
+
+		                System.out.print("Last Name: ");
+		                String last = scanner.nextLine();
+
+		                System.out.print("Address: ");
+		                String addr = scanner.nextLine();
+
+		                System.out.print("City: ");
+		                String cityVal = scanner.nextLine();
+
+		                System.out.print("State: ");
+		                String stateVal = scanner.nextLine();
+
+		                System.out.print("Zip: ");
+		                String zipVal = scanner.nextLine();
+
+		                System.out.print("Phone: ");
+		                String phoneVal = scanner.nextLine();
+
+		                System.out.print("Email: ");
+		                String emailVal = scanner.nextLine();
+
+		                Contact newContactx = new Contact(
+		                        first, last, addr, cityVal, stateVal, zipVal, phoneVal, emailVal
+		                );
+
+		                newContacts.add(newContactx);
+		            }
+
+		            dbService.addMultipleContacts(newContacts);
 
 		            break;
 
