@@ -1,6 +1,8 @@
 package com.addressbookapp.addressbookapp.service;
 
 import com.addressbookapp.addressbookapp.model.Contact;
+
+
 import java.util.*;
 import java.util.Comparator;
 
@@ -62,6 +64,7 @@ public class AddressBook {
 		    }
 		}
 		
+		
 		public List<Contact> getContacts() {
 		    return contactList;
 		}
@@ -70,6 +73,30 @@ public class AddressBook {
 
 		    contactList.stream()
 		            .sorted(Comparator.comparing(Contact::getFirstName))
+		            .forEach(System.out::println);
+		}
+		
+		// Sort contact by city
+		public void sortContactsByCity() {
+
+		    contactList.stream()
+		            .sorted(Comparator.comparing(Contact::getCity))
+		            .forEach(System.out::println);
+		}
+		
+		// Sort contact by state 
+		public void sortContactsByState() {
+
+		    contactList.stream()
+		            .sorted(Comparator.comparing(Contact::getState))
+		            .forEach(System.out::println);
+		}
+		
+		// Sort contact by zip
+		public void sortContactsByZip() {
+
+		    contactList.stream()
+		            .sorted(Comparator.comparing(Contact::getZip))
 		            .forEach(System.out::println);
 		}
 

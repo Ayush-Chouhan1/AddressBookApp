@@ -36,6 +36,9 @@ public class AddressbookappApplication {
 		    System.out.println("9. Count Contacts by City");
 		    System.out.println("10. Count Contacts by State");
 		    System.out.println("11. Sort Contacts by Name");
+		    System.out.println("12. Sort Contacts by City");
+		    System.out.println("13. Sort Contacts by State");
+		    System.out.println("14. Sort Contacts by Zip");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -134,6 +137,20 @@ public class AddressbookappApplication {
 		        case 11:
 
 		            addressBook.sortContactsByName();
+		            break;
+		        case 12:
+
+		            addressBook.sortContactsByCity();
+		            break;
+
+		        case 13:
+
+		            addressBook.sortContactsByState();
+		            break;
+
+		        case 14:
+
+		            addressBook.sortContactsByZip();
 		            break;
 
 		        default:
