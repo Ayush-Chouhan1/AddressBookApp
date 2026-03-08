@@ -117,4 +117,54 @@ public class AddressBookDBService {
 
         return contacts;
     }
+    
+    // Contact by city 
+    public void countContactsByCity() {
+
+        String query = "SELECT city, COUNT(*) AS contact_count FROM contacts GROUP BY city";
+
+        try (
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(query)
+        ) {
+
+            while (resultSet.next()) {
+
+                String city = resultSet.getString("city");
+                int count = resultSet.getInt("contact_count");
+
+                System.out.println(city + " -> " + count + " contacts");
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error: " + e.getMessage());
+        }
+    }
+    
+    // Contact by state
+    public void countContactsByState() {
+
+        String query = "SELECT state, COUNT(*) AS contact_count FROM contacts GROUP BY state";
+
+        try (
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(query)
+        ) {
+
+            while (resultSet.next()) {
+
+                String state = resultSet.getString("state");
+                int count = resultSet.getInt("contact_count");
+
+                System.out.println(state + " -> " + count + " contacts");
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error: " + e.getMessage());
+        }
+    }
 }

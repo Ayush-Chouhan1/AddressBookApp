@@ -53,6 +53,8 @@ public class AddressbookappApplication {
 		    System.out.println("18. Retrieve Contacts from Database");
 		    System.out.println("19. Update Contact Phone in Database");
 		    System.out.println("20. Retrieve Contacts by Date Range");
+		    System.out.println("21. Count Contacts by City (DB)");
+		    System.out.println("22. Count Contacts by State (DB)");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -209,6 +211,14 @@ public class AddressbookappApplication {
 
 		            contacts.forEach(System.out::println);
 
+		            break;
+		            
+		        case 21:
+		            dbService.countContactsByCity();
+		            break;
+
+		        case 22:
+		            dbService.countContactsByState();
 		            break;
 
 		        default:
