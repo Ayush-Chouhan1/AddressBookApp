@@ -1,5 +1,6 @@
 package com.addressbookapp.addressbookapp.model;
 
+import java.util.Objects;
 
 
 public class Contact {
@@ -37,8 +38,9 @@ public class Contact {
 
     }
     
+    @Override
     public String toString() {
-    	return firstName + " " + lastName + " " + address + " " + city + " " + state;
+        return firstName + " " + lastName + ", " + city + ", " + state + ", " + phoneNumber;
     }
     
     public String getFirstName() {
@@ -51,6 +53,21 @@ public class Contact {
     
     public String getZip() {
         return zip;
+    }
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public String getState() {
@@ -79,4 +96,9 @@ public class Contact {
         return firstName.equals(contact.firstName) &&
                lastName.equals(contact.lastName);
     } 
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstName, lastName);
+    }
 }
