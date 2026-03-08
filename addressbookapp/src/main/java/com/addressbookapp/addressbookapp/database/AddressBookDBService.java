@@ -1,0 +1,52 @@
+package com.addressbookapp.addressbookapp.database;
+
+import com.addressbookapp.addressbookapp.model.Contact;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AddressBookDBService {
+
+    private static final String URL = "jdbc:mysql://localhost:3306/addressbook_db";
+    private static final String USER = "root";
+    private static final String PASSWORD = "root";
+
+    public List<Contact> getAllContacts() {
+
+        List<Contact> contacts = new ArrayList<>();
+
+        try {
+
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            Statement statement = connection.createStatement();
+
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM contacts");
+
+            while (resultSet.next()) {
+
+                Contact contact = new Contact(
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name"),
+                        resultSet.getString("address"),
+                        resultSet.getString("city"),
+                        resultSet.getString("state"),
+                        resultSet.getString("zip"),
+                        resultSet.getString("phone_number"),
+                        resultSet.getString("email")
+                );
+
+                contacts.add(contact);
+            }
+
+            connection.close();
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error: " + e.getMessage());
+        }
+
+        return contacts;
+    }
+}
