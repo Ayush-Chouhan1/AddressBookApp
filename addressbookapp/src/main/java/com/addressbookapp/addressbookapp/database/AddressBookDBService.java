@@ -49,4 +49,29 @@ public class AddressBookDBService {
 
         return contacts;
     }
+    
+    public void updateContactPhone(String firstName, String newPhone) {
+
+        String query = "UPDATE contacts SET phone_number = ? WHERE first_name = ?";
+
+        try (
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            PreparedStatement statement = connection.prepareStatement(query)
+        ) {
+
+            statement.setString(1, newPhone);
+            statement.setString(2, firstName);
+
+            int rows = statement.executeUpdate();
+
+            if (rows > 0) {
+                System.out.println("Contact updated successfully in database.");
+            } else {
+                System.out.println("Contact not found in database.");
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
+    }
 }

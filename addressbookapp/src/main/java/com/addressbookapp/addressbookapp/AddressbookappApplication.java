@@ -51,6 +51,7 @@ public class AddressbookappApplication {
 		    System.out.println("16. Save Contacts to CSV");
 		    System.out.println("17. Save Contacts to JSON");
 		    System.out.println("18. Retrieve Contacts from Database");
+		    System.out.println("19. Update Contact Phone in Database");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -181,6 +182,17 @@ public class AddressbookappApplication {
 		            List<Contact> dbContacts = dbService.getAllContacts();
 
 		            dbContacts.forEach(System.out::println);
+
+		            break;
+		        case 19:
+
+		            System.out.print("Enter first name of contact to update: ");
+		            String updateName = scanner.nextLine();
+
+		            System.out.print("Enter new phone number: ");
+		            String updatedPhone = scanner.nextLine();
+
+		            dbService.updateContactPhone(updateName, updatedPhone);
 
 		            break;
 
