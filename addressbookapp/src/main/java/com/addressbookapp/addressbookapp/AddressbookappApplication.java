@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.addressbookapp.addressbookapp.model.Contact;
 import com.addressbookapp.addressbookapp.service.AddressBook;
+import com.addressbookapp.addressbookapp.service.AddressBookSystem;
 
 @SpringBootApplication
 public class AddressbookappApplication {
@@ -15,7 +16,11 @@ public class AddressbookappApplication {
 	//	SpringApplication.run(AddressbookappApplication.class, args);
 		
 		Scanner scanner = new Scanner(System.in);
-		AddressBook addressBook = new AddressBook();
+		AddressBookSystem system = new AddressBookSystem();
+
+		system.createAddressBook("default");
+
+		AddressBook addressBook = system.getAddressBook("default");
 
 		while (true) {
 
@@ -25,6 +30,7 @@ public class AddressbookappApplication {
 		    System.out.println("3. Delete Contact");
 		    System.out.println("4. Display Contacts");
 		    System.out.println("5. Exit");
+		    System.out.println("6. Search by City or State");
 
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
@@ -93,6 +99,15 @@ public class AddressbookappApplication {
 
 		            System.out.println("Exiting program...");
 		            return;
+		            
+		        case 6:
+
+		            System.out.print("Enter city or state to search: ");
+		            String keyword = scanner.nextLine();
+
+		            system.searchByCityOrState(keyword);
+
+		            break;
 
 		        default:
 

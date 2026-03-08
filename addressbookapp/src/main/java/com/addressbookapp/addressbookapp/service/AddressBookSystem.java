@@ -25,4 +25,14 @@ public class AddressBookSystem {
             System.out.println(name);
         }
     }
+    
+    // Search by city or state 
+    public void searchByCityOrState(String keyword) {
+
+        addressBooks.values().stream()
+                .flatMap(book -> book.getContacts().stream())
+                .filter(contact -> contact.getCity().equalsIgnoreCase(keyword)
+                        || contact.getState().equalsIgnoreCase(keyword))
+                .forEach(System.out::println);
+    }
 }
