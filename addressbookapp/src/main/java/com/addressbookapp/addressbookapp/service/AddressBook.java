@@ -2,6 +2,7 @@ package com.addressbookapp.addressbookapp.service;
 
 import com.addressbookapp.addressbookapp.model.Contact;
 import java.util.*;
+import java.util.Comparator;
 
 public class AddressBook {
 
@@ -63,6 +64,13 @@ public class AddressBook {
 		
 		public List<Contact> getContacts() {
 		    return contactList;
+		}
+		
+		public void sortContactsByName() {
+
+		    contactList.stream()
+		            .sorted(Comparator.comparing(Contact::getFirstName))
+		            .forEach(System.out::println);
 		}
 
 }
