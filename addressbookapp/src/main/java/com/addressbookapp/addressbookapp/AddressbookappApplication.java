@@ -55,6 +55,7 @@ public class AddressbookappApplication {
 		    System.out.println("20. Retrieve Contacts by Date Range");
 		    System.out.println("21. Count Contacts by City (DB)");
 		    System.out.println("22. Count Contacts by State (DB)");
+		    System.out.println("23. Add Contact to Database");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -219,6 +220,47 @@ public class AddressbookappApplication {
 
 		        case 22:
 		            dbService.countContactsByState();
+		            break;
+		            
+		        case 23:
+
+		            System.out.print("Enter First Name: ");
+		            String dbFirstName = scanner.nextLine();
+
+		            System.out.print("Enter Last Name: ");
+		            String dbLastName = scanner.nextLine();
+
+		            System.out.print("Enter Address: ");
+		            String dbAddress = scanner.nextLine();
+
+		            System.out.print("Enter City: ");
+		            String dbCity = scanner.nextLine();
+
+		            System.out.print("Enter State: ");
+		            String dbState = scanner.nextLine();
+
+		            System.out.print("Enter Zip: ");
+		            String dbZip = scanner.nextLine();
+
+		            System.out.print("Enter Phone Number: ");
+		            String dbPhone = scanner.nextLine();
+
+		            System.out.print("Enter Email: ");
+		            String dbEmail = scanner.nextLine();
+
+		            Contact newContact = new Contact(
+		                    dbFirstName,
+		                    dbLastName,
+		                    dbAddress,
+		                    dbCity,
+		                    dbState,
+		                    dbZip,
+		                    dbPhone,
+		                    dbEmail
+		            );
+
+		            dbService.addContact(newContact);
+
 		            break;
 
 		        default:
