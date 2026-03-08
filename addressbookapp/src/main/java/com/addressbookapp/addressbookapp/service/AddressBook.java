@@ -10,10 +10,20 @@ public class AddressBook {
 
 		// Method to add contact
 		public void addContact(Contact contact) {
-			contactList.add(contact);
-			System.out.println("Contact Added Successfully");
+
+		    boolean duplicate = contactList.stream()
+		            .anyMatch(c -> c.equals(contact));
+
+		    if (duplicate) {
+		        System.out.println("Duplicate contact found. Contact not added.");
+		    } else {
+		        contactList.add(contact);
+		        System.out.println("Contact Added Successfully");
+		    }
 		}
 		
+		
+		// Edit contact
 		public void editContact(String name, String newCity, String newPhone) {
 
 		    for (Contact c : contactList) {
@@ -31,6 +41,7 @@ public class AddressBook {
 		    System.out.println("Contact not found");
 		}
 
+		// Display contact
 		public void displayContacts() {
 
 		    for (Contact c : contactList) {
@@ -38,6 +49,7 @@ public class AddressBook {
 		    }
 		}
 		
+		// Contact delete 
 		public void deleteContact(String name) {
 
 		    boolean removed = contactList.removeIf(c -> c.getFirstName().equals(name));
