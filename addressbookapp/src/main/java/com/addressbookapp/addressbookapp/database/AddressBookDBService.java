@@ -50,6 +50,7 @@ public class AddressBookDBService {
         return contacts;
     }
     
+    // Update contact 
     public void updateContactPhone(String firstName, String newPhone) {
 
         String query = "UPDATE contacts SET phone_number = ? WHERE first_name = ?";
@@ -73,5 +74,47 @@ public class AddressBookDBService {
         } catch (SQLException e) {
             System.out.println("Database error: " + e.getMessage());
         }
+    }
+    
+    
+    // Contact by date range 
+    public List<Contact> getContactsByDateRange(String startDate, String endDate) {
+
+        List<Contact> contacts = new ArrayList<>();
+
+        String query = "SELECT * FROM contacts WHERE date_added BETWEEN ? AND ?";
+
+        try (
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            PreparedStatement statement = connection.prepareStatement(query)
+        ) {
+
+            statement.setString(1, startDate);
+            statement.setString(2, endDate);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+
+                Contact contact = new Contact(
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name"),
+                        resultSet.getString("address"),
+                        resultSet.getString("city"),
+                        resultSet.getString("state"),
+                        resultSet.getString("zip"),
+                        resultSet.getString("phone_number"),
+                        resultSet.getString("email")
+                );
+
+                contacts.add(contact);
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error: " + e.getMessage());
+        }
+
+        return contacts;
     }
 }

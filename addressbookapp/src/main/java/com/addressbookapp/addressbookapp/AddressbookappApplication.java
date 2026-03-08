@@ -52,6 +52,7 @@ public class AddressbookappApplication {
 		    System.out.println("17. Save Contacts to JSON");
 		    System.out.println("18. Retrieve Contacts from Database");
 		    System.out.println("19. Update Contact Phone in Database");
+		    System.out.println("20. Retrieve Contacts by Date Range");
 		    System.out.print("Enter your choice: ");
 		    int choice = Integer.parseInt(scanner.nextLine());
 
@@ -193,6 +194,20 @@ public class AddressbookappApplication {
 		            String updatedPhone = scanner.nextLine();
 
 		            dbService.updateContactPhone(updateName, updatedPhone);
+
+		            break;
+		            
+		        case 20:
+
+		            System.out.print("Enter start date (YYYY-MM-DD): ");
+		            String startDate = scanner.nextLine();
+
+		            System.out.print("Enter end date (YYYY-MM-DD): ");
+		            String endDate = scanner.nextLine();
+
+		            List<Contact> contacts = dbService.getContactsByDateRange(startDate, endDate);
+
+		            contacts.forEach(System.out::println);
 
 		            break;
 
